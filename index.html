@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buffet Anízio Brasil - Cardápios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Source+Serif+Pro:wght@600;700;900&family=Source+Sans+Pro:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --preto: #0d0d0d;
+      --laranja: #e2601a;
+      --laranja-claro: #ff7e3d;
+      --azul: #1b3a4b;
+      --creme: #fdfaf5;
+      --cinza-texto: #4a4a4a;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Source Sans Pro', sans-serif;
+      background-color: var(--creme);
+      color: var(--cinza-texto);
+      line-height: 1.7;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: 'Source Serif Pro', serif;
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(13, 13, 13, 0.95);
+      padding: 16px 30px;
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--laranja-claro);
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      height: 90vh;
+      min-height: 550px;
+      background: linear-gradient(rgb(0, 0, 0), rgba(0, 0, 0, 0.76));
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      padding: 20px;
+    }
+
+    .hero img.logo {
+      max-width: 280px;
+      width: 100%;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 {
+      font-size: 2.4rem;
+      max-width: 700px;
+      margin-bottom: 15px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 550px;
+      opacity: 0.95;
+      margin-bottom: 30px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      padding: 14px 30px;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--laranja-claro), var(--laranja));
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(226, 96, 26, 0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 2px solid #fff;
+    }
+
+    /* ===== SECTIONS ===== */
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 80px 25px;
+    }
+
+    .section-title {
+      color: var(--laranja);
+      font-size: 2.1rem;
+      margin-bottom: 10px;
+    }
+
+    .section-sub {
+      max-width: 650px;
+      margin-bottom: 40px;
+      font-style: italic;
+    }
+
+    /* ===== EXPERIÊNCIA ===== */
+    .experiencia-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .experiencia-texto h3 {
+      color: var(--azul);
+      margin-top: 20px;
+      margin-bottom: 8px;
+      font-size: 1.15rem;
+    }
+
+    .experiencia-fotos {
+      display: flex;
+      align-items: center;
+    }
+
+    .experiencia-fotos .galeria {
+      height: 420px;
+    }
+
+    @media (max-width: 850px) {
+      .experiencia-fotos .galeria {
+        height: 400px;
+      }
+    }
+
+    /* ===== CARDÁPIOS ===== */
+    .cardapio {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      margin-bottom: 50px;
+      display: flex;
+      flex-direction: row;
+    }
+
+    .cardapio.reverse {
+      grid-template-columns: 1fr 1.2fr;
+    }
+
+    .cardapio.reverse .cardapio-conteudo {
+      order: 2;
+    }
+
+    .cardapio.reverse .cardapio-fotos {
+      order: 1;
+    }
+
+    .cardapio-conteudo {
+      padding: 25px;
+      width: 60%;
+    }
+
+    .cardapio-conteudo h2 {
+      color: var(--laranja);
+      font-size: 1.9rem;
+      margin-bottom: 8px;
+    }
+
+    .cardapio-conteudo p.desc {
+      font-style: italic;
+      margin-bottom: 25px;
+    }
+
+    .cardapio-conteudo h4 {
+      color: var(--azul);
+      font-size: 1rem;
+      margin-top: 20px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .cardapio-conteudo ul {
+      list-style: none;
+    }
+
+    .cardapio-conteudo ul li {
+      padding: 3px 0;
+      border-bottom: 1px dashed #eee;
+      font-size: 0.95rem;
+    }
+
+    .cardapio-conteudo .cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 20px;
+    }
+
+    /* ===== GALERIA / CARROSSEL ===== */
+    .cardapio-fotos {
+      display: flex;
+      padding: 25px;
+      width: 40%;
+    }
+
+    .galeria {
+      position: relative;
+      width: 100%;
+      height: 80vh;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .galeria-track {
+      display: flex;
+      height: 100%;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .galeria-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .galeria-slide {
+      flex: 0 0 100%;
+      height: 100%;
+      scroll-snap-align: start;
+    }
+
+    .galeria-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .galeria-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(0, 0, 0, 0.45);
+      color: #fff;
+      font-size: 1.3rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      transition: background 0.2s;
+    }
+
+    .galeria-btn:hover {
+      background: rgba(0, 0, 0, 0.7);
+    }
+
+    .galeria-btn.prev {
+      left: 12px;
+    }
+
+    .galeria-btn.next {
+      right: 12px;
+    }
+
+    .galeria-dots {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 7px;
+      z-index: 5;
+    }
+
+    .galeria-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .galeria-dots span.active {
+      background: #fff;
+    }
+
+    @media (max-width: 850px) {
+      .galeria {
+        height: 50vh;
+      }
+
+      .cardapio {
+        flex-direction: column-reverse;
+      }
+
+      .cardapio-fotos,
+      .cardapio-conteudo {
+        width: 100%;
+      }
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #25D366, #1eb857);
+      color: #fff;
+      padding: 14px 26px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 30px;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.35);
+      transition: transform 0.2s;
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-3px);
+    }
+
+    /* ===== BEBIDAS ===== */
+    .bebidas-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .bebida-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 30px 25px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+      border-top: 4px solid var(--laranja);
+    }
+
+    .bebida-card h3 {
+      color: var(--azul);
+      margin-bottom: 12px;
+      font-size: 1.1rem;
+    }
+
+    .bebida-card ul {
+      list-style: none;
+    }
+
+    .bebida-card li {
+      padding: 4px 0;
+    }
+
+    .bebida-card .obs {
+      font-size: 0.8rem;
+      opacity: 0.7;
+      margin-top: 10px;
+    }
+
+    /* ===== SERVIÇOS ===== */
+    .servicos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .servico-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 22px 26px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+    }
+
+    .servico-card strong {
+      color: var(--azul);
+      font-size: 1.05rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .servico-card .preco {
+      color: var(--laranja);
+      font-weight: 700;
+    }
+
+    /* ===== OBSERVAÇÕES ===== */
+    .observacoes {
+      background: linear-gradient(135deg, #fff3e9, #ffe6d5);
+      border-left: 5px solid var(--laranja);
+      padding: 30px 35px;
+      border-radius: 12px;
+    }
+
+    .observacoes p {
+      margin-bottom: 8px;
+    }
+
+    /* ===== CONTATO / FOOTER ===== */
+    .contato {
+      background-color: var(--preto);
+      color: #fff;
+      text-align: center;
+      padding: 70px 25px;
+    }
+
+    .contato h2 {
+      color: #fff;
+      margin-bottom: 15px;
+    }
+
+    .contato p {
+      opacity: 0.85;
+      margin-bottom: 30px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    footer {
+      background-color: #000;
+      color: #888;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.85rem;
+    }
+
+    /* ===== WHATSAPP FLUTUANTE ===== */
+    .whats-float {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #25D366;
+      color: #fff;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 1.6rem;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      z-index: 200;
+      transition: transform 0.2s;
+    }
+
+    .whats-float:hover {
+      transform: scale(1.1);
+    }
+
+    /* ===== ITENS ADICIONAIS ===== */
+    .adicionais-sub {
+      
+      margin-bottom: 40px;
+      font-style: italic;
+    }
+
+    .adicionais-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+    }
+
+    .adicionais-bloco h3 {
+      color: var(--azul);
+      margin-bottom: 14px;
+      font-size: 1.2rem;
+    }
+
+    .adicionais-bloco h4 {
+      color: var(--laranja);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 18px;
+      margin-bottom: 6px;
+    }
+
+    .adicionais-bloco ul {
+      list-style: none;
+    }
+
+    .adicionais-bloco li {
+      padding: 4px 0;
+      border-bottom: 1px dashed #eee;
+      font-size: 0.95rem;
+    }
+
+    .adicionais-nota {
+      margin-top: 35px;
+      background: linear-gradient(135deg, #fff3e9, #ffe6d5);
+      border-left: 5px solid var(--laranja);
+      padding: 18px 24px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 850px) {
+      .adicionais-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+    }
+
+    /* ===== RESPONSIVO ===== */
+    @media (max-width: 850px) {
+
+      .experiencia-grid,
+      .cardapio,
+      .cardapio.reverse {
+        grid-template-columns: 1fr;
+      }
+
+      .cardapio.reverse .cardapio-conteudo,
+      .cardapio.reverse .cardapio-fotos {
+        order: initial;
+      }
+
+      .bebidas-grid,
+      .servicos-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+
+      nav {
+        gap: 15px;
+        padding: 14px 15px;
+      }
+
+      nav a {
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<nav>
+  <a href="#experiencia">Experiência</a>
+  <a href="#premium">Premium</a>
+  <a href="#essencial">Essencial</a>
+  <a href="#adicionais">Adicionais</a>
+  <a href="#contato">Contato</a>
+</nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <img class="logo" src="images/logo.png" alt="Buffet Anízio Brasil">
+    <h1>Churrasco farto, cortes nobres e o sabor que vira assunto na festa</h1>
+    <p>Buffet completo, sem limite de consumo, com toda a estrutura para o seu evento do início ao fim.</p>
+    <div class="hero-btns">
+      <a href="#premium" class="btn btn-primary">Ver Cardápio Premium</a>
+      <a href="#essencial" class="btn btn-outline">Ver Cardápio Essencial</a>
+    </div>
+  </section>
+
+  <!-- EXPERIÊNCIA -->
+  <section class="section" id="experiencia">
+    <h2 class="section-title">A Experiência</h2>
+    <div class="experiencia-grid">
+      <div class="experiencia-texto">
+        <p>Nosso serviço tem <strong>duração de 5 horas, sem limite de consumo</strong>, garantindo fartura e qualidade
+          do início ao fim. Levamos toda a estrutura de utensílios necessária para que você apenas aproveite o seu
+          evento.</p>
+
+        <h3>Self-service farto</h3>
+        <p>Convidados se servem à vontade.</p>
+
+        <h3>Louças e Talheres</h3>
+        <p>Pratos louça branca, talheres de inox e réchaud em todos os eventos, garantindo elegância e conforto.</p>
+
+        <h3>Bebidas</h3>
+        <p>Para eventos com bebidas: copos de vidro, gelo e tinas, servidas em pontos de Open Bar.</p>
+      </div>
+      <div class="experiencia-fotos">
+        <div class="galeria">
+          <div class="galeria-track">
+            <div class="galeria-slide"><img src="./images/Anizio.jpg" alt="Chef servindo prato"></div>
+            <div class="galeria-slide"><img src="./images/rechaud2.jpg" alt="Réchauds com carnes assadas"></div>
+          </div>
+          <button class="galeria-btn prev" aria-label="Foto anterior">‹</button>
+          <button class="galeria-btn next" aria-label="Próxima foto">›</button>
+          <div class="galeria-dots">
+            <span class="active"></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARDÁPIO PREMIUM -->
+  <section class="section" id="premium">
+    <div class="cardapio">
+      <div class="cardapio-conteudo">
+        <h2>Cardápio Premium</h2>
+        <p class="desc">Mais pedido, pensado para surpreender seus convidados com <strong>cortes nobres</strong> e uma
+          variedade incrível de sabores.</p>
+
+        <h4>Entradas · Mini Sanduíches</h4>
+        <ul>
+          <li>Choripan Clássico</li>
+          <li>Iscas de Carne com creme de Gorgonzola</li>
+          <li>Coração Gratinado com queijo</li>
+          <li>Pernil Tropical (pernil com abacaxi)</li>
+        </ul>
+
+        <h4>Cortes Nobres</h4>
+        <div class="cols">
+          <ul>
+            <li>Picanha</li>
+            <li>Bife Ancho</li>
+            <li>Fraldinha</li>
+          </ul>
+          <ul>
+            <li>Baby Beef</li>
+            <li>Alcatra</li>
+            <li>Maminha</li>
+          </ul>
+        </div>
+
+        <h4>Carnes Tradicionais</h4>
+        <ul>
+          <li>Linguiça de pernil</li>
+          <li>Coração de frango</li>
+          <li>Drumet</li>
+          <li>Pernil suíno com abacaxi assado</li>
+        </ul>
+
+        <h4>Saladas</h4>
+        <ul>
+          <li>Salada de Palmito (cenoura e rúcula)</li>
+          <li>Salada Tropical (manga, rúcula, tomate cereja e queijo)</li>
+          <li>Salada de maionese (batata e cenoura)</li>
+          <li>Salada Coleslaw (repolho e cenoura)</li>
+        </ul>
+
+        <h4>Acompanhamentos</h4>
+        <ul>
+          <li>Arroz branco, farofa de bacon, molho à campanha, queijo coalho, pão de alho</li>
+        </ul>
+
+        <h4>Sobremesas na Brasa</h4>
+        <ul>
+          <li>Banana assada com açúcar e canela</li>
+          <li>Abacaxi assado com canela e mel</li>
+        </ul>
+
+        <a class="btn-whatsapp"
+          href="https://wa.me/5521998950687?text=Ol%C3%A1!%20Tenho%20interesse%20no%20Card%C3%A1pio%20Premium%20e%20gostaria%20de%20saber%20o%20valor."
+          target="_blank">
+          Quero o Cardápio Premium
+        </a>
+      </div>
+
+      <div class="cardapio-fotos">
+        <div class="galeria">
+          <div class="galeria-track">
+            <div class="galeria-slide"><img src="./images/sanduiches.png" alt="Mini sanduíches recheados"></div>
+            <div class="galeria-slide"><img src="./images/salada.png" alt="Salada colorida com manga e rúcula"></div>
+            <div class="galeria-slide"><img src="./images/picanha.jpg" alt="Corte nobre fatiado"></div>
+          </div>
+          <button class="galeria-btn prev" aria-label="Foto anterior">‹</button>
+          <button class="galeria-btn next" aria-label="Próxima foto">›</button>
+          <div class="galeria-dots">
+            <span class="active"></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARDÁPIO ESSENCIAL -->
+  <section class="section" id="essencial">
+    <div class="cardapio reverse">
+      <div class="cardapio-conteudo">
+        <h2>Cardápio Essencial</h2>
+        <p class="desc">Uma alternativa mais enxuta, mantendo a nossa qualidade tradicional para orçamentos mais
+          ajustados.</p>
+
+        <h4>Entradas · Mini Sanduíches</h4>
+        <ul>
+          <li>Choripan Clássico</li>
+          <li>Coração com Queijo</li>
+        </ul>
+
+        <h4>Carnes</h4>
+        <ul>
+          <li>Baby Beef</li>
+          <li>Alcatra</li>
+          <li>Maminha</li>
+          <li>Linguiça de pernil</li>
+          <li>Coração de frango</li>
+          <li>Drumet</li>
+          <li>Pernil suíno com abacaxi assado</li>
+        </ul>
+
+        <h4>Saladas</h4>
+        <ul>
+          <li>Tropical (manga, rúcula, tomate cereja e queijo)</li>
+          <li>Salada de maionese (batata e cenoura)</li>
+          <li>Salada Coleslaw</li>
+        </ul>
+
+        <h4>Acompanhamentos</h4>
+        <ul>
+          <li>Arroz branco, farofa de bacon, molho à campanha, queijo coalho, pão de alho</li>
+        </ul>
+
+        <h4>Sobremesas na Brasa</h4>
+        <ul>
+          <li>Banana assada com açúcar e canela</li>
+        </ul>
+
+        <a class="btn-whatsapp"
+          href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Tenho%20interesse%20no%20Card%C3%A1pio%20Essencial%20e%20gostaria%20de%20saber%20o%20valor."
+          target="_blank">
+          Quero o Cardápio Essencial
+        </a>
+      </div>
+
+      <div class="cardapio-fotos">
+        <div class="galeria">
+          <div class="galeria-track">
+            <div class="galeria-slide"><img src="./images/pernil-com-abacaxi.jpg"
+                alt="Prato com pernil e abacaxi assado"></div>
+            <div class="galeria-slide"><img src="./images/rechaud-com-coracao.png" alt="Carne fatiada suculenta"></div>
+            <div class="galeria-slide"><img src="./images/rechaud-com-arroz.jpg" alt="Linguiça e frango grelhados">
+            </div>
+          </div>
+          <button class="galeria-btn prev" aria-label="Foto anterior">‹</button>
+          <button class="galeria-btn next" aria-label="Próxima foto">›</button>
+          <div class="galeria-dots">
+            <span class="active"></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- ITENS ADICIONAIS -->
+<section class="section" id="adicionais">
+  <h2 class="section-title">Itens Adicionais</h2>
+  <p class="adicionais-sub">Além dos cardápios, você pode incluir bebidas, serviços extras e pratos especiais no seu evento. Consulte disponibilidade e valores pelo WhatsApp.</p>
+
+  <div class="adicionais-grid">
+    <div class="adicionais-bloco">
+      <h3>Bebidas</h3>
+
+      <h4>Sem Álcool</h4>
+      <ul>
+        <li>Mate</li>
+        <li>Coca-Cola (tradicional e sem açúcar)</li>
+        <li>Guaraná Antarctica (tradicional e zero)</li>
+        <li>Água mineral com e sem gás</li>
+      </ul>
+
+      <h4>Cervejas Tradicionais</h4>
+      <ul>
+        <li>Antarctica, Brahma ou Skol (escolher 1 opção)</li>
+      </ul>
+
+      <h4>Cervejas Premium</h4>
+      <ul>
+        <li>Heineken ou Stella Artois (escolher 1 opção)</li>
+      </ul>
+    </div>
+
+    <div class="adicionais-bloco">
+      <h3>Serviços opcionais e Aluguéis</h3>
+      <ul>
+        <li>Batata frita (pacote 2kg)</li>
+        <li>Salmão com alcaparras</li>
+        <li>Namorado</li>
+        <li>Filé Mignon com Parmesão</li>
+        <li>Costelinha Suína com Barbecue</li>
+        <li>Feijão simples ou carregado</li>
+        <li>Sorvete</li>
+        <li>Garçons</li>
+        <li>Copos</li>
+        <li>Mesa de apoio</li>
+        <li>Gelo</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="adicionais-nota">
+    Todos os itens acima são opcionais e não estão inclusos no valor base do cardápio. Fale com a gente para incluir o que fizer sentido no seu evento.
+  </div>
+</section>
+
+
+  <!-- CONTATO -->
+  <section class="contato" id="contato">
+    <h2>Pronto para garantir o seu evento?</h2>
+    <p>Fale com a gente agora mesmo pelo WhatsApp e receba o orçamento do cardápio escolhido.</p>
+    <a class="btn-whatsapp"
+      href="https://wa.me/5521998950687?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20os%20card%C3%A1pios%20do%20Buffet%20An%C3%ADzio."
+      target="_blank">
+      Falar no WhatsApp
+    </a>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Buffet Anízio Brasil - Todos os direitos reservados</p>
+  </footer>
+
+  <!-- BOTÃO FLUTUANTE -->
+  <a class="whats-float" href="https://wa.me/5521998950687" target="_blank" aria-label="Falar no WhatsApp">
+      <svg viewBox="0 0 32 32" width="30" height="30" fill="#fff">
+    <path d="M16.001 3C9.373 3 4 8.373 4 15.001c0 2.386.63 4.696 1.828 6.727L4 29l7.454-1.796A11.94 11.94 0 0 0 16.001 27C22.63 27 28 21.63 28 15.001 28 8.373 22.63 3 16.001 3zm0 21.6c-1.943 0-3.834-.523-5.49-1.514l-.394-.234-4.42 1.065 1.09-4.31-.256-.406A9.56 9.56 0 0 1 5.4 15.001C5.4 9.146 10.146 4.4 16.001 4.4c5.855 0 10.6 4.746 10.6 10.601 0 5.855-4.745 10.599-10.6 10.599zm5.815-7.94c-.318-.159-1.884-.93-2.177-1.036-.292-.106-.505-.159-.717.16-.212.318-.823 1.035-1.009 1.248-.186.212-.371.239-.689.08-.318-.16-1.343-.495-2.559-1.577-.946-.844-1.585-1.887-1.771-2.205-.186-.318-.02-.49.14-.649.144-.143.318-.371.478-.557.16-.186.212-.318.318-.53.106-.212.053-.398-.026-.557-.08-.16-.717-1.728-.983-2.366-.259-.622-.522-.538-.717-.548l-.611-.01c-.212 0-.557.08-.849.398-.292.318-1.115 1.089-1.115 2.656 0 1.567 1.141 3.081 1.3 3.293.16.212 2.246 3.428 5.44 4.806.76.328 1.353.524 1.816.671.763.243 1.457.209 2.006.127.612-.091 1.884-.77 2.15-1.514.265-.743.265-1.38.186-1.513-.08-.133-.291-.212-.61-.371z"/>
+  </svg>
+  </a>
+
+  <script>
+    document.querySelectorAll('.galeria').forEach(function (galeria) {
+      var track = galeria.querySelector('.galeria-track');
+      var slides = galeria.querySelectorAll('.galeria-slide');
+      var dots = galeria.querySelectorAll('.galeria-dots span');
+      var prevBtn = galeria.querySelector('.galeria-btn.prev');
+      var nextBtn = galeria.querySelector('.galeria-btn.next');
+      var index = 0;
+
+      function goTo(i) {
+        index = (i + slides.length) % slides.length;
+        track.scrollTo({ left: track.clientWidth * index, behavior: 'smooth' });
+      }
+
+      prevBtn.addEventListener('click', function () { goTo(index - 1); });
+      nextBtn.addEventListener('click', function () { goTo(index + 1); });
+
+      dots.forEach(function (dot, i) {
+        dot.addEventListener('click', function () { goTo(i); });
+      });
+
+      track.addEventListener('scroll', function () {
+        var newIndex = Math.round(track.scrollLeft / track.clientWidth);
+        if (newIndex !== index) {
+          index = newIndex;
+          dots.forEach(function (d) { d.classList.remove('active'); });
+          if (dots[index]) dots[index].classList.add('active');
+        }
+      });
+    });
+  </script>
+
+</body>
+
+</html>
